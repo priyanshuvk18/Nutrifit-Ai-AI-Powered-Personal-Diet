@@ -1,0 +1,21 @@
+{
+    "name": "NutriFit AI",
+    "short_name": "NutriFit",
+    "description": "AI-Powered Personal Diet & Fitness Planner",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0a1628",
+    "theme_color": "#0a1628",
+    "icons": [
+        {
+            "src": "https://cdn-icons-png.flaticon.com/512/2424/2424520.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "https://cdn-icons-png.flaticon.com/512/2424/2424520.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
