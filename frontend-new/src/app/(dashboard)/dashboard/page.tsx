@@ -156,7 +156,7 @@ export default function DashboardPage() {
                             variants={cardItemVariants}
                             whileHover={{ y: -4, scale: 1.02, transition: { type: "spring", stiffness: 400, damping: 18 } }}
                         >
-                            <Card className="group relative overflow-hidden backdrop-blur-2xl bg-white/[0.03] border-white/10 hover:border-accent-cyan/40 transition-all duration-500 cursor-default p-1 h-full">
+                            <Card className="group relative overflow-hidden bg-white/70 backdrop-blur-md shadow-sm border-white/50 hover:border-accent-cyan/40 hover:shadow-lg transition-all duration-500 cursor-default p-1 h-full">
                                 <div className={cn("absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500", card.bg)} />
                                 <CardContent className="pt-6 relative z-10">
                                     <div className="flex justify-between items-start mb-4">
@@ -196,7 +196,7 @@ export default function DashboardPage() {
                     {/* Analytics Section */}
                     <div className="lg:col-span-2 space-y-8">
                         {/* Calorie trend */}
-                        <Card className="backdrop-blur-xl bg-white/[0.02] border-white/10">
+                        <Card className="bg-white/70 backdrop-blur-md border-white/50 shadow-sm">
                             <CardHeader className="flex flex-row items-center justify-between pb-2">
                                 <div>
                                     <CardTitle className="text-xl">Weekly Calorie Consumption</CardTitle>
@@ -213,7 +213,7 @@ export default function DashboardPage() {
                             </CardHeader>
                             <CardContent>
                                 <div className="h-[300px] w-full mt-4">
-                                    <ResponsiveContainer width="100%" height="100%">
+                                    <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                                         <AreaChart data={calorieData}>
                                             <defs>
                                                 <linearGradient id="colorKcal" x1="0" y1="0" x2="0" y2="1">
@@ -234,7 +234,7 @@ export default function DashboardPage() {
                                                 domain={[0, 'dataMax + 500']}
                                             />
                                             <Tooltip
-                                                contentStyle={{ backgroundColor: '#0F172A', border: '1px solid #1E293B', borderRadius: '12px' }}
+                                                contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', color: '#0f172a' }}
                                                 itemStyle={{ color: '#22D3EE' }}
                                             />
                                             <Area
@@ -254,19 +254,19 @@ export default function DashboardPage() {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                             {/* Weight Chart */}
-                            <Card className="backdrop-blur-xl bg-white/[0.02] border-white/10">
+                            <Card className="bg-white/70 backdrop-blur-md border-white/50 shadow-sm">
                                 <CardHeader>
                                     <CardTitle className="text-lg">Weight Transformation</CardTitle>
                                 </CardHeader>
                                 <CardContent>
                                     <div className="h-[200px] w-full">
-                                        <ResponsiveContainer width="100%" height="100%">
+                                        <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                                             <LineChart data={weightData}>
                                                 <CartesianGrid strokeDasharray="3 3" stroke="#ffffff08" vertical={false} />
                                                 <XAxis dataKey="week" hide />
                                                 <YAxis hide domain={['dataMin - 1', 'dataMax + 1']} />
                                                 <Tooltip
-                                                    contentStyle={{ backgroundColor: '#0F172A', border: '1px solid #1E293B', borderRadius: '12px' }}
+                                                    contentStyle={{ backgroundColor: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', color: '#0f172a' }}
                                                 />
                                                 <Line
                                                     type="stepAfter"
@@ -293,13 +293,13 @@ export default function DashboardPage() {
                             </Card>
 
                             {/* Nutrients Pie */}
-                            <Card className="backdrop-blur-xl bg-white/[0.02] border-white/10">
+                            <Card className="bg-white/70 backdrop-blur-md border-white/50 shadow-sm">
                                 <CardHeader>
                                     <CardTitle className="text-lg">Nutrient Split</CardTitle>
                                 </CardHeader>
                                 <CardContent className="flex flex-col items-center">
                                     <div className="h-[160px] w-full">
-                                        <ResponsiveContainer width="100%" height="100%">
+                                        <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                                             <PieChart>
                                                 <Pie
                                                     data={nutrientData}
@@ -335,7 +335,7 @@ export default function DashboardPage() {
                     {/* Sidebar Area */}
                     <div className="space-y-8">
                         {/* Streak Calendar */}
-                        <Card className="backdrop-blur-xl bg-white/[0.02] border-white/10 overflow-hidden relative group">
+                        <Card className="bg-white/70 backdrop-blur-md border-white/50 shadow-sm overflow-hidden relative group">
                             <div className="absolute top-0 right-0 p-4 transform transition-transform group-hover:scale-125 duration-500 opacity-50">
                                 <Calendar size={48} className="text-accent-teal/10" />
                             </div>
@@ -378,14 +378,14 @@ export default function DashboardPage() {
                         </Card>
 
                         {/* Outbreak Risk Timeline */}
-                        <Card className="backdrop-blur-xl bg-white/[0.02] border-white/10">
+                        <Card className="bg-white/70 backdrop-blur-md border-white/50 shadow-sm">
                             <CardHeader>
                                 <CardTitle className="text-lg">Risk Intelligence</CardTitle>
                             </CardHeader>
                             <CardContent>
                                 <div className="space-y-5">
                                     <div className="h-[120px] w-full">
-                                        <ResponsiveContainer width="100%" height="100%">
+                                        <ResponsiveContainer width="100%" height="100%" minWidth={0}>
                                             <BarChart data={riskTimeline}>
                                                 <Bar
                                                     dataKey="risk"
@@ -420,7 +420,7 @@ export default function DashboardPage() {
                             </CardContent>
                         </Card>
 
-                        <Card className="backdrop-blur-xl bg-white/[0.02] border-white/10">
+                        <Card className="bg-white/70 backdrop-blur-md border-white/50 shadow-sm">
                             <CardHeader>
                                 <CardTitle className="text-lg">Quick Actions</CardTitle>
                             </CardHeader>

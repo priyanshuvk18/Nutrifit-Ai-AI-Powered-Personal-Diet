@@ -1,32 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  /* Background Colors - Deep Navy */
-  --bg-primary: #0a1628;
-  --bg-secondary: #0d1a2d;
-  --bg-tertiary: #111f35;
-  --bg-card: rgba(17, 31, 53, 0.8);
-  --bg-card-solid: rgba(13, 26, 45, 0.95);
-  --bg-glass: rgba(0, 212, 255, 0.05);
-  --bg-dark: #060d18;
-  --bg-elevated: #152238;
+  /* Background Colors - Clean Light Theme */
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --bg-tertiary: #e2e8f0;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-card-solid: #ffffff;
+  --bg-glass: rgba(0, 212, 255, 0.08);
+  --bg-dark: #f8fafc;
+  --bg-elevated: #ffffff;
 
   /* Accent Colors - Teal/Cyan Palette */
-  --accent-primary: #00d4ff;
-  --accent-secondary: #14b8a6;
-  --accent-dark: #0891b2;
-  --accent-light: #5eead4;
-  --accent-cyan: #00d4ff;
+  --accent-primary: #0284c7;
+  --accent-secondary: #0d9488;
+  --accent-dark: #0f766e;
+  --accent-light: #38bdf8;
+  --accent-cyan: #06b6d4;
   --accent-teal: #14b8a6;
   --accent-green: #10b981;
   --accent-mint: #34d399;
 
   /* Text Colors */
-  --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.7);
-  --text-tertiary: rgba(255, 255, 255, 0.5);
-  --text-muted: rgba(255, 255, 255, 0.35);
-  --text-accent: #00d4ff;
+  --text-primary: #0f172a;
+  --text-secondary: rgba(15, 23, 42, 0.7);
+  --text-tertiary: rgba(15, 23, 42, 0.5);
+  --text-muted: rgba(15, 23, 42, 0.35);
+  --text-accent: #0284c7;
 
   --background: var(--bg-primary);
   --foreground: var(--text-primary);

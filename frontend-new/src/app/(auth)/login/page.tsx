@@ -73,16 +73,9 @@ export default function LoginPage() {
                 {/* Logo / Brand */}
                 <motion.div variants={itemVariants} className="text-center mb-8">
                     <div className="inline-flex items-center gap-3 mb-2">
-                        <motion.div
-                            whileHover={{ scale: 1.15, rotate: -8 }}
-                            transition={{ type: "spring", stiffness: 400, damping: 12 }}
-                            className="w-12 h-12 bg-gradient-to-br from-accent-teal to-accent-cyan rounded-xl flex items-center justify-center text-2xl shadow-glow-teal"
-                        >
-                            🥗
-                        </motion.div>
-                        <h1 className="text-3xl font-bold font-poppins bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent">
-                            NutriFit AI
-                        </h1>
+                    <div className="flex justify-center mb-6">
+                        <img src="/logo.png" alt="NutriFit AI Logo" className="h-16 w-auto object-contain" />
+                    </div>
                     </div>
                     <p className="text-text-secondary mt-1">AI-Powered Personal Diet &amp; Fitness Planner</p>
                 </motion.div>

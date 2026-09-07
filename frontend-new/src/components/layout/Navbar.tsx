@@ -42,8 +42,7 @@ export default function Navbar() {
             <nav className="sticky top-0 z-50 w-full bg-bg-primary/80 backdrop-blur-xl border-b border-white/10 shadow-lg h-16">
                 <div className="max-w-7xl mx-auto px-4 h-full flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 bg-accent-teal rounded-lg flex items-center justify-center text-sm">🥗</div>
-                        <span className="font-poppins font-bold text-xl tracking-tight hidden md:block">NutriFit AI</span>
+                        <img src="/logo.png" alt="NutriFit AI" className="h-8 w-auto object-contain hidden md:block" />
                     </div>
                 </div>
             </nav>
@@ -54,12 +53,7 @@ export default function Navbar() {
         <nav className="sticky top-0 z-50 w-full bg-bg-primary/80 backdrop-blur-xl border-b border-white/10 shadow-lg">
             <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
                 <Link href="/dashboard" className="flex items-center gap-2">
-                    <div className="w-8 h-8 bg-accent-teal rounded-lg flex items-center justify-center text-sm shadow-glow">
-                        🥗
-                    </div>
-                    <span className="font-poppins font-bold text-xl tracking-tight hidden md:block">
-                        NutriFit <span className="text-accent-cyan">AI</span>
-                    </span>
+                    <img src="/logo.png" alt="NutriFit AI" className="h-8 w-auto object-contain" />
                 </Link>
 
                 <div className="hidden md:flex items-center gap-1">

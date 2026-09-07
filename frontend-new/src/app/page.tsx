@@ -7,7 +7,7 @@ import Footer from "@/components/landing/Footer";
 
 export default function Home() {
   return (
-    <div className="bg-bg-primary min-h-screen text-white font-sans selection:bg-accent-cyan/30">
+    <div className="bg-bg-primary min-h-screen text-foreground font-sans selection:bg-accent-cyan/30">
       <Navbar />
       <main>
         <Hero />

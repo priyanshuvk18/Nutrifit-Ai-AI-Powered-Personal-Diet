@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from backend.config import settings
-from backend.database import connect_to_mongo, close_mongo_connection
+from backend.database import connect_to_sqlite, close_sqlite_connection
 from backend.routers import auth, health, food, admin, calculators, gamification, pdf_export
 import os
 
@@ -30,10 +30,9 @@ app.add_middleware(
 @app.on_event("startup")
 async def startup_db_client():
     try:
-        await connect_to_mongo()
-        print(f"Connected to MongoDB: {settings.MONGODB_URL}")
+        await connect_to_sqlite()
     except Exception as e:
-        print(f"FAILED to connect to MongoDB: {str(e)}")
+        print(f"FAILED to connect to SQLite: {str(e)}")
         print("Backend will continue to run but database operations will fail.")
     
     # Create upload directory
@@ -43,7 +42,7 @@ async def startup_db_client():
 
 @app.on_event("shutdown")
 async def shutdown_db_client():
-    await close_mongo_connection()
+    await close_sqlite_connection()
 
 
 # API Health Check - MUST be before static files mount

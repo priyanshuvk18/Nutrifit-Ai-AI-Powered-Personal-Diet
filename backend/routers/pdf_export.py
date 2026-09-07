@@ -8,7 +8,7 @@ from ..utils.pdf_generator import (
     generate_workout_plan_pdf,
     generate_health_summary_pdf
 )
-from motor.motor_asyncio import AsyncIOMotorClient
+from ..database import SQLiteDatabase
 from bson import ObjectId
 from datetime import datetime
 
@@ -19,7 +19,7 @@ router = APIRouter(prefix="/pdf", tags=["pdf_export"])
 async def export_diet_plan_pdf(
     plan_id: str,
     current_user: UserInDB = Depends(get_current_active_user),
-    db: AsyncIOMotorClient = Depends(get_database)
+    db: SQLiteDatabase = Depends(get_database)
 ):
     """Export diet plan to PDF"""
     user_id = str(current_user.id)
@@ -54,7 +54,7 @@ async def export_diet_plan_pdf(
 async def export_workout_plan_pdf(
     plan_id: str,
     current_user: UserInDB = Depends(get_current_active_user),
-    db: AsyncIOMotorClient = Depends(get_database)
+    db: SQLiteDatabase = Depends(get_database)
 ):
     """Export workout plan to PDF"""
     user_id = str(current_user.id)
@@ -88,7 +88,7 @@ async def export_workout_plan_pdf(
 @router.post("/export-health-summary")
 async def export_health_summary_pdf(
     current_user: UserInDB = Depends(get_current_active_user),
-    db: AsyncIOMotorClient = Depends(get_database)
+    db: SQLiteDatabase = Depends(get_database)
 ):
     """Export comprehensive health summary to PDF (Doctor-ready format)"""
     user_id = str(current_user.id)

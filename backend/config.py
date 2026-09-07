@@ -23,8 +23,8 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 1440
     
     # Database
-    MONGODB_URL: str = "mongodb://localhost:27017"
     DATABASE_NAME: str = "nutrifit_db"
+    SQLITE_DATABASE_PATH: str = str(ROOT_DIR / "data" / "nutrifit.db")
     
     # OpenAI
     OPENAI_API_KEY: Optional[str] = None

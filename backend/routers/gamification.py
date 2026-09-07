@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 from ..schemas import UserInDB
 from ..auth import get_current_active_user
 from ..database import get_database
-from motor.motor_asyncio import AsyncIOMotorClient
+from ..database import SQLiteDatabase
 
 router = APIRouter(prefix="/gamification", tags=["gamification"])
 
@@ -42,7 +42,7 @@ ACHIEVEMENTS = {
 }
 
 
-async def get_user_gamification(user_id: str, db: AsyncIOMotorClient):
+async def get_user_gamification(user_id: str, db: SQLiteDatabase):
     """Get or create user gamification data"""
     gamification = await db.gamification.find_one({"user_id": user_id})
     
@@ -66,7 +66,7 @@ async def get_user_gamification(user_id: str, db: AsyncIOMotorClient):
 @router.get("/points")
 async def get_user_points(
     current_user: UserInDB = Depends(get_current_active_user),
-    db: AsyncIOMotorClient = Depends(get_database)
+    db: SQLiteDatabase = Depends(get_database)
 ):
     """Get user's current points and level"""
     user_id = str(current_user.id)
@@ -98,7 +98,7 @@ async def award_points(
     action: str,  # meal_log, workout, report_upload, etc.
     points: int = None,
     current_user: UserInDB = Depends(get_current_active_user),
-    db: AsyncIOMotorClient = Depends(get_database)
+    db: SQLiteDatabase = Depends(get_database)
 ):
     """Award points for user actions"""
     user_id = str(current_user.id)
@@ -167,7 +167,7 @@ async def award_points(
 @router.get("/badges")
 async def get_user_badges(
     current_user: UserInDB = Depends(get_current_active_user),
-    db: AsyncIOMotorClient = Depends(get_database)
+    db: SQLiteDatabase = Depends(get_database)
 ):
     """Get all badges and user's progress"""
     user_id = str(current_user.id)
@@ -193,7 +193,7 @@ async def get_user_badges(
 @router.get("/achievements")
 async def get_user_achievements(
     current_user: UserInDB = Depends(get_current_active_user),
-    db: AsyncIOMotorClient = Depends(get_database)
+    db: SQLiteDatabase = Depends(get_database)
 ):
     """Get all achievements and user's progress"""
     user_id = str(current_user.id)
@@ -249,7 +249,7 @@ async def get_user_achievements(
 async def unlock_achievement(
     achievement_key: str,
     current_user: UserInDB = Depends(get_current_active_user),
-    db: AsyncIOMotorClient = Depends(get_database)
+    db: SQLiteDatabase = Depends(get_database)
 ):
     """Unlock an achievement and award points"""
     user_id = str(current_user.id)
@@ -287,7 +287,7 @@ async def unlock_achievement(
 @router.get("/leaderboard")
 async def get_leaderboard(
     limit: int = 10,
-    db: AsyncIOMotorClient = Depends(get_database)
+    db: SQLiteDatabase = Depends(get_database)
 ):
     """Get top users by points"""
     from bson import ObjectId

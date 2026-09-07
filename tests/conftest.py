@@ -2,8 +2,6 @@ import os
 os.environ["DATABASE_NAME"] = "nutrifit_test_db"
 import pytest
 import asyncio
-from motor.motor_asyncio import AsyncIOMotorClient
-from backend.config import settings
 
 
 @pytest.fixture(scope="session")
@@ -20,24 +18,13 @@ def event_loop():
 @pytest.fixture(scope="session", autouse=True)
 async def init_db():
     """Initialize the global database connection for tests using a test database"""
-    from backend.database import db
-    from backend.config import settings
-    
-    # Override database name for testing
-    test_db_name = "nutrifit_test_db"
-    
-    print(f"Connecting to test MongoDB at {settings.MONGODB_URL}...")
-    db.client = AsyncIOMotorClient(settings.MONGODB_URL, serverSelectionTimeoutMS=5000)
-    db.db = db.client[test_db_name]
-    
-    # Verify connection
-    await db.client.admin.command('ping')
+    from backend.database import connect_to_sqlite, close_sqlite_connection
+
+    await connect_to_sqlite(":memory:")
     
     yield
     
-    # Cleanup: Drop test database and close connection
-    await db.client.drop_database(test_db_name)
-    db.client.close()
+    await close_sqlite_connection()
 
 
 @pytest.fixture(scope="session")

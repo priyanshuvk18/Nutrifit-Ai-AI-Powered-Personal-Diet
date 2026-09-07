@@ -19,16 +19,7 @@ export default function Navbar() {
             <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
                 {/* Logo */}
                 <Link href="/" className="flex items-center gap-3 group">
-                    <motion.div
-                        whileHover={{ scale: 1.1, rotate: -5 }}
-                        transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                        className="w-10 h-10 bg-gradient-to-br from-accent-teal to-accent-cyan rounded-xl flex items-center justify-center shadow-glow-teal"
-                    >
-                        <span className="text-xl">🥗</span>
-                    </motion.div>
-                    <span className="font-poppins font-bold text-2xl tracking-tight bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent">
-                        NutriFit <span className="text-accent-cyan">AI</span>
-                    </span>
+                    <img src="/logo.png" alt="NutriFit AI" className="h-12 w-auto object-contain" />
                 </Link>
 
                 {/* Desktop Links */}

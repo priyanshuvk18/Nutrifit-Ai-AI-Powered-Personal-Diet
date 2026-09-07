@@ -43,7 +43,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${poppins.variable} font-sans antialiased text-white flex min-h-screen`} suppressHydrationWarning>
+      <body className={`${inter.variable} ${poppins.variable} font-sans antialiased text-foreground flex min-h-screen`} suppressHydrationWarning>
         <SWRegistration />
         <Background3D />
 

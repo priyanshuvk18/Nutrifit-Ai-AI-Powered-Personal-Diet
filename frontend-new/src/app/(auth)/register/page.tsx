@@ -59,12 +59,10 @@ export default function RegisterPage() {
                 className="w-full max-w-2xl"
             >
                 <div className="text-center mb-8">
-                    <div className="inline-flex items-center gap-3 mb-2">
-                        <div className="w-12 h-12 bg-accent-teal rounded-xl flex items-center justify-center text-2xl shadow-lg shadow-accent-teal/20">
-                            🥗
-                        </div>
-                        <h1 className="text-3xl font-bold font-poppins">Join NutriFit AI</h1>
+                    <div className="flex justify-center mb-4">
+                        <img src="/logo.png" alt="NutriFit AI Logo" className="h-16 w-auto object-contain" />
                     </div>
+                    <h1 className="text-3xl font-bold font-poppins text-gray-900">Join Us</h1>
                     <p className="text-text-secondary">Start your personalized health transformation</p>
                 </div>
 
@@ -96,7 +94,7 @@ export default function RegisterPage() {
                                         <label className="text-sm font-medium text-text-secondary">⚧ Gender</label>
                                         <select
                                             name="gender"
-                                            className="flex h-11 w-full rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-accent-cyan"
+                                            className="flex h-11 w-full rounded-md border border-gray-200 bg-white/50 px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-accent-cyan focus:bg-white transition-all"
                                             onChange={handleChange}
                                         >
                                             <option value="male">Male</option>
@@ -119,7 +117,7 @@ export default function RegisterPage() {
                                     <label className="text-sm font-medium text-text-secondary">🏃 Activity Level</label>
                                     <select
                                         name="activity_level"
-                                        className="flex h-11 w-full rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-accent-cyan"
+                                        className="flex h-11 w-full rounded-md border border-gray-200 bg-white/50 px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-accent-cyan focus:bg-white transition-all"
                                         onChange={handleChange}
                                         defaultValue="moderate"
                                     >
@@ -134,7 +132,7 @@ export default function RegisterPage() {
                                     <label className="text-sm font-medium text-text-secondary">🎯 Your Goal</label>
                                     <select
                                         name="goal"
-                                        className="flex h-11 w-full rounded-md border border-white/10 bg-white/5 px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-accent-cyan"
+                                        className="flex h-11 w-full rounded-md border border-gray-200 bg-white/50 px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-accent-cyan focus:bg-white transition-all"
                                         onChange={handleChange}
                                         defaultValue="maintenance"
                                     >
