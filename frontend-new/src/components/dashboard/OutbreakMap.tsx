@@ -1,22 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { MapContainer, TileLayer, Marker, Popup, Circle, useMap } from "react-leaflet";
+import { useSyncExternalStore } from "react";
+import { MapContainer, TileLayer, Popup, Circle } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-import L from "leaflet";
-import { MoveRight, AlertTriangle, Activity } from "lucide-react";
+import { Activity } from "lucide-react";
 
-// Fix for default marker icon in Next.js
-// We'll use a custom icon to avoid issues with default leaflet assets
-const customIcon = new L.Icon({
-    iconUrl: "https://unpkg.com/leaflet@1.7.1/dist/images/marker-icon.png",
-    iconRetinaUrl: "https://unpkg.com/leaflet@1.7.1/dist/images/marker-icon-2x.png",
-    shadowUrl: "https://unpkg.com/leaflet@1.7.1/dist/images/marker-shadow.png",
-    iconSize: [25, 41],
-    iconAnchor: [12, 41],
-    popupAnchor: [1, -34],
-    shadowSize: [41, 41]
-});
+const emptySubscribe = () => () => {};
 
 interface HeatmapData {
     lat: number;
@@ -59,14 +48,14 @@ const HeatmapLayer = ({ data }: { data: HeatmapData[] }) => {
 };
 
 export default function OutbreakMap({ data }: OutbreakMapProps) {
-    const [isMounted, setIsMounted] = useState(false);
-
-    useEffect(() => {
-        setIsMounted(true);
-    }, []);
+    const isMounted = useSyncExternalStore(
+        emptySubscribe,
+        () => true,
+        () => false
+    );
 
     if (!isMounted) {
-        return <div className="h-[500px] w-full bg-gray-100 flex items-center justify-center">Loading Map...</div>;
+        return <div className="h-[500px] w-full bg-bg-tertiary/60 flex items-center justify-center rounded-xl text-text-secondary">Loading Map...</div>;
     }
 
     // Default center (e.g., India)

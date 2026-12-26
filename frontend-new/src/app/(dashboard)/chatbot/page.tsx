@@ -9,6 +9,7 @@ import { Send, Bot, User, Sparkles, Loader2 } from "lucide-react";
 import VoiceCapture from "@/components/VoiceCapture";
 import toast from "react-hot-toast";
 import MedicalSphere from "@/components/three/MedicalSphere";
+import { API_URL } from "@/lib/api";
 
 interface Message {
     id: number;
@@ -47,7 +48,7 @@ export default function ChatbotPage() {
             }
 
             // Call the actual API
-            const response = await fetch("http://127.0.0.1:8000/api/chatbot", {
+            const response = await fetch(`${API_URL}/chatbot`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

@@ -36,7 +36,7 @@ function Helix({ count = 20, radius = 2, height = 8 }) {
     return (
         <group ref={groupRef}>
             {spheres.map((sphere, i) => (
-                <mesh key={i} position={sphere.position as any}>
+                <mesh key={i} position={sphere.position as [number, number, number]}>
                     <sphereGeometry args={[0.15, 16, 16]} />
                     <meshStandardMaterial
                         color={sphere.color}

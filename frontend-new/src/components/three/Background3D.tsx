@@ -6,15 +6,21 @@ import { Float, Stars, Points, PointMaterial } from "@react-three/drei";
 import * as THREE from "three";
 import SceneController from "./SceneController";
 
+// Deterministic pseudo-random generator so renders stay pure and stable
+function seededRandom(seed: number): number {
+    const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453;
+    return x - Math.floor(x);
+}
+
 function FloatingParticles({ count = 200 }) {
     const pointsRef = useRef<THREE.Points>(null!);
 
     const positions = useMemo(() => {
         const pos = new Float32Array(count * 3);
         for (let i = 0; i < count; i++) {
-            pos[i * 3] = (Math.random() - 0.5) * 10;
-            pos[i * 3 + 1] = (Math.random() - 0.5) * 10;
-            pos[i * 3 + 2] = (Math.random() - 0.5) * 10;
+            pos[i * 3] = (seededRandom(i * 3 + 1) - 0.5) * 10;
+            pos[i * 3 + 1] = (seededRandom(i * 3 + 2) - 0.5) * 10;
+            pos[i * 3 + 2] = (seededRandom(i * 3 + 3) - 0.5) * 10;
         }
         return pos;
     }, [count]);
@@ -39,26 +45,32 @@ function FloatingParticles({ count = 200 }) {
     );
 }
 
+const CELL_CONFIGS = Array.from({ length: 12 }, (_, i) => ({
+    position: [
+        (seededRandom(i * 7 + 101) - 0.5) * 15,
+        (seededRandom(i * 7 + 102) - 0.5) * 10,
+        (seededRandom(i * 7 + 103) - 0.5) * 10,
+    ] as [number, number, number],
+    radius: seededRandom(i * 7 + 104) * 0.2 + 0.1,
+    color: i % 2 === 0 ? "#2dd4bf" : "#0ea5e9",
+}));
+
 function FloatingCells() {
     return (
         <group>
-            {[...Array(12)].map((_, i) => (
+            {CELL_CONFIGS.map((cell, i) => (
                 <Float
                     key={i}
                     speed={1.5}
                     rotationIntensity={2}
                     floatIntensity={2}
-                    position={[
-                        (Math.random() - 0.5) * 15,
-                        (Math.random() - 0.5) * 10,
-                        (Math.random() - 0.5) * 10
-                    ]}
+                    position={cell.position}
                 >
                     <mesh>
-                        <sphereGeometry args={[Math.random() * 0.2 + 0.1, 16, 16]} />
+                        <sphereGeometry args={[cell.radius, 16, 16]} />
                         <meshStandardMaterial
-                            color={i % 2 === 0 ? "#2dd4bf" : "#0ea5e9"}
-                            emissive={i % 2 === 0 ? "#2dd4bf" : "#0ea5e9"}
+                            color={cell.color}
+                            emissive={cell.color}
                             emissiveIntensity={0.5}
                             transparent
                             opacity={0.4}

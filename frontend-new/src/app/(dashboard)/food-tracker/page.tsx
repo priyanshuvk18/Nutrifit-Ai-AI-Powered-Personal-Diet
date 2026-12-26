@@ -9,6 +9,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Utensils, Search, Plus, Trash2, Loader2, Sparkles, X } from "lucide-react";
 import toast from "react-hot-toast";
 import axios from "axios";
+import { API_URL, getApiErrorMessage } from "@/lib/api";
 import NutrientCloud from "@/components/three/NutrientCloud";
 
 interface FoodLogEntry {
@@ -50,7 +51,7 @@ export default function FoodTrackerPage() {
 
     const [analysisResult, setAnalysisResult] = useState<AnalysisResult | null>(null);
     const [mealType, setMealType] = useState("lunch");
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
+
 
     useEffect(() => {
         setMounted(true);
@@ -76,8 +77,8 @@ export default function FoodTrackerPage() {
             });
             setLoggedFoods(response.data.logs);
             setSummary(response.data.summary);
-        } catch (error: any) {
-            if (error.response?.status === 401) {
+        } catch (error: unknown) {
+            if (axios.isAxiosError(error) && error.response?.status === 401) {
                 handleUnauthorized();
                 return;
             }
@@ -120,13 +121,12 @@ export default function FoodTrackerPage() {
                     category: "General"
                 });
             }
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error("Analysis error:", error);
-            if (error.response?.status === 401) {
+            if (axios.isAxiosError(error) && error.response?.status === 401) {
                 handleUnauthorized();
             } else {
-                const errorMsg = error.response?.data?.detail || "The AI analyzer encountered an error. Please try again.";
-                toast.error(errorMsg);
+                toast.error(getApiErrorMessage(error, "The AI analyzer encountered an error. Please try again."));
             }
         } finally {
             setIsAnalyzing(false);
@@ -158,9 +158,9 @@ export default function FoodTrackerPage() {
             setAnalysisResult(null);
             setSearchQuery("");
             fetchLogs();
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error("Logging error:", error);
-            if (error.response?.status === 401) {
+            if (axios.isAxiosError(error) && error.response?.status === 401) {
                 handleUnauthorized();
             } else {
                 toast.error("Failed to log meal");
@@ -177,9 +177,9 @@ export default function FoodTrackerPage() {
             toast.success("Entry removed");
             setLoggedFoods(prev => prev.filter(f => f.id !== id));
             fetchLogs();
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error("Delete error:", error);
-            if (error.response?.status === 401) {
+            if (axios.isAxiosError(error) && error.response?.status === 401) {
                 handleUnauthorized();
             } else {
                 toast.error("Failed to delete entry");
@@ -314,7 +314,7 @@ export default function FoodTrackerPage() {
                         {/* Logs List */}
                         <Card>
                             <CardHeader className="pb-2">
-                                <CardTitle>Today's Nutrition Activity</CardTitle>
+                                <CardTitle>Today&apos;s Nutrition Activity</CardTitle>
                             </CardHeader>
                             <CardContent>
                                 {isLoading ? (
@@ -421,7 +421,7 @@ export default function FoodTrackerPage() {
 
                                     <div className="pt-4 border-t border-white/10">
                                         <p className="text-[11px] text-text-muted text-center italic">
-                                            "Analyze every meal to get a precise breakdown of nutrients for your body's recovery."
+                                            &ldquo;Analyze every meal to get a precise breakdown of nutrients for your body&apos;s recovery.&rdquo;
                                         </p>
                                     </div>
                                 </div>

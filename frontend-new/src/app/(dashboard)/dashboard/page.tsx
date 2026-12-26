@@ -133,7 +133,7 @@ export default function DashboardPage() {
                         >
                             Hello, <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent-cyan to-accent-teal">Champion!</span> 🚀
                         </motion.h1>
-                        <p className="text-text-secondary mt-3 text-lg">You're at Level {stats.level}. Keep up the momentum!</p>
+                        <p className="text-text-secondary mt-3 text-lg">You&apos;re at Level {stats.level}. Keep up the momentum!</p>
                     </div>
                     <div className="flex items-center gap-4">
                         <div className="px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md flex items-center gap-3">

@@ -89,15 +89,25 @@ export default function Navbar() {
     );
 }
 
+interface NavButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+    variant?: "ghost";
+    size?: "sm" | "md" | "lg";
+}
+
 // Minimal Button for the Navbar since it's used inside
-function Button({ className, variant, size, ...props }: any) {
+function Button({ className, variant = "ghost", size = "md", ...props }: NavButtonProps) {
     const variants = {
         ghost: "hover:bg-white/5",
-    }
+    };
+    const sizes = {
+        sm: "p-1.5",
+        md: "p-2",
+        lg: "p-2.5",
+    };
     return (
         <button
-            className={cn("p-2 rounded-md transition-colors", variants[variant as keyof typeof variants], className)}
+            className={cn("rounded-md transition-colors", variants[variant], sizes[size], className)}
             {...props}
         />
-    )
+    );
 }

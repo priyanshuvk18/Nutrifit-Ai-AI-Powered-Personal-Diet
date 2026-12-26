@@ -6,7 +6,7 @@ import { toast } from "react-hot-toast";
 import { Heart, Save, AlertCircle, Phone, User, Droplet, ShieldAlert } from "lucide-react";
 import QRCode from "react-qr-code";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
+import { API_URL } from "@/lib/api";
 
 interface EmergencyContact {
     name: string;

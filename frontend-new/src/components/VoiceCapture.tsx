@@ -5,16 +5,37 @@ import { Mic, MicOff } from "lucide-react";
 import { Button } from "./ui/Button";
 import toast from "react-hot-toast";
 
+interface SpeechRecognitionResultEvent {
+    results: ArrayLike<ArrayLike<{ transcript: string }>>;
+}
+
+interface SpeechRecognitionInstance {
+    lang: string;
+    interimResults: boolean;
+    maxAlternatives: number;
+    onstart: (() => void) | null;
+    onresult: ((event: SpeechRecognitionResultEvent) => void) | null;
+    onerror: (() => void) | null;
+    onend: (() => void) | null;
+    start: () => void;
+}
+
+type SpeechRecognitionWindow = Window & {
+    SpeechRecognition?: new () => SpeechRecognitionInstance;
+    webkitSpeechRecognition?: new () => SpeechRecognitionInstance;
+};
+
 export default function VoiceCapture({ onTranscript }: { onTranscript: (text: string) => void }) {
     const [isListening, setIsListening] = useState(false);
 
     const startListening = () => {
-        if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+        const speechWindow = window as SpeechRecognitionWindow;
+        const SpeechRecognition = speechWindow.SpeechRecognition || speechWindow.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
             toast.error("Voice recognition is not supported in this browser.");
             return;
         }
 
-        const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
         const recognition = new SpeechRecognition();
 
         recognition.lang = 'en-US';
@@ -26,7 +47,7 @@ export default function VoiceCapture({ onTranscript }: { onTranscript: (text: st
             toast.success("Listening...");
         };
 
-        recognition.onresult = (event: any) => {
+        recognition.onresult = (event: SpeechRecognitionResultEvent) => {
             const transcript = event.results[0][0].transcript;
             onTranscript(transcript);
             setIsListening(false);

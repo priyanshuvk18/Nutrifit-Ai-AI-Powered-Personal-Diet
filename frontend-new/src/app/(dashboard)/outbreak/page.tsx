@@ -12,11 +12,30 @@ const OutbreakMap = dynamic(() => import("@/components/dashboard/OutbreakMap"), 
     loading: () => <div className="h-[600px] w-full bg-gray-100 animate-pulse rounded-xl flex items-center justify-center text-gray-400">Loading Map Engine...</div>
 });
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
+import { API_URL } from "@/lib/api";
+
+interface OutbreakAlert {
+    id?: string;
+    disease_type?: string;
+    location?: string;
+    risk_level?: string;
+    severity?: string;
+    case_count?: number;
+    message?: string;
+    detected_at: string;
+    [key: string]: unknown;
+}
+
+interface HeatmapPoint {
+    lat: number;
+    lng: number;
+    intensity: number;
+    disease: string;
+}
 
 export default function OutbreakPage() {
-    const [alerts, setAlerts] = useState<any[]>([]);
-    const [heatmapData, setHeatmapData] = useState<any[]>([]);
+    const [alerts, setAlerts] = useState<OutbreakAlert[]>([]);
+    const [heatmapData, setHeatmapData] = useState<HeatmapPoint[]>([]);
     const [loading, setLoading] = useState(true);
 
     const [reportForm, setReportForm] = useState({

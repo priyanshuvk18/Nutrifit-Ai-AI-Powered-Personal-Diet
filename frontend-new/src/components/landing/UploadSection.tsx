@@ -7,6 +7,26 @@ import axios from "axios";
 import { toast } from "react-hot-toast";
 
 // Types for the analysis result
+interface WorkoutExercise {
+    name: string;
+    [key: string]: unknown;
+}
+
+interface MealPlan {
+    breakfast?: string;
+    lunch?: string;
+    dinner?: string;
+    snacks?: string;
+    [key: string]: unknown;
+}
+
+interface PlanDay {
+    focus?: string;
+    meals?: MealPlan;
+    exercises?: WorkoutExercise[];
+    [key: string]: unknown;
+}
+
 interface AnalysisResult {
     report_analysis: {
         summary: string;
@@ -15,17 +35,17 @@ interface AnalysisResult {
         abnormal_flags: string[];
     };
     diet_plan: {
-        days: any[];
+        days: PlanDay[];
         notes: string;
     };
     workout_plan: {
-        days: any[];
+        days: PlanDay[];
         notes: string;
     };
     recommendations: string[];
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
+import { API_URL } from "@/lib/api";
 
 const containerVariants: Variants = {
     hidden: { opacity: 0 },
@@ -263,11 +283,11 @@ export default function UploadSection() {
                                 <div className="space-y-3">
                                     <div className="p-3 bg-white/5 rounded-xl text-sm">
                                         <span className="text-accent-teal font-bold block mb-1">Breakfast</span>
-                                        {result.diet_plan.days[0]?.meals.breakfast || "Oatmeal with berries"}
+                                        {result.diet_plan.days[0]?.meals?.breakfast || "Oatmeal with berries"}
                                     </div>
                                     <div className="p-3 bg-white/5 rounded-xl text-sm">
                                         <span className="text-accent-teal font-bold block mb-1">Lunch</span>
-                                        {result.diet_plan.days[0]?.meals.lunch || "Grilled chicken salad"}
+                                        {result.diet_plan.days[0]?.meals?.lunch || "Grilled chicken salad"}
                                     </div>
                                 </div>
                             </motion.div>
@@ -289,7 +309,7 @@ export default function UploadSection() {
                                     </div>
                                     <div className="p-3 bg-white/5 rounded-xl text-sm">
                                         <span className="text-accent-cyan font-bold block mb-1">Exercises</span>
-                                        {result.workout_plan.days[0]?.exercises.slice(0, 2).map((e: any) => e.name).join(", ") || "Pushups, Squats"}
+                                        {result.workout_plan.days[0]?.exercises?.slice(0, 2).map((e: WorkoutExercise) => e.name).join(", ") || "Pushups, Squats"}
                                     </div>
                                 </div>
                             </motion.div>

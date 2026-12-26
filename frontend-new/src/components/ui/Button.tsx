@@ -9,10 +9,10 @@ const Button = React.forwardRef<
     }
 >(({ className, variant = "primary", size = "md", ...props }, ref) => {
     const variants = {
-        primary: "bg-accent-teal text-white hover:bg-accent-teal/90 shadow-[0_0_20px_rgba(20,184,166,0.4)]",
-        secondary: "bg-accent-cyan/10 text-accent-cyan border border-accent-cyan/20 hover:bg-accent-cyan/20",
-        outline: "bg-transparent border border-white/20 text-white hover:bg-white/10",
-        ghost: "bg-transparent text-white/70 hover:text-white hover:bg-white/5",
+        primary: "bg-gradient-to-r from-accent-cyan to-accent-teal text-bg-dark font-semibold hover:brightness-110 shadow-glow-teal",
+        secondary: "bg-accent-cyan/10 text-accent-cyan border border-accent-cyan/25 hover:bg-accent-cyan/20",
+        outline: "bg-transparent border border-white/15 text-text-primary hover:bg-white/10 hover:border-white/25",
+        ghost: "bg-transparent text-text-secondary hover:text-white hover:bg-white/5",
     }
 
     const sizes = {

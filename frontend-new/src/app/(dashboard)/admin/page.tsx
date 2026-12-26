@@ -6,12 +6,25 @@ import Link from "next/link";
 import { Users, FileText, Activity, ShieldAlert, TrendingUp, BarChart3 } from "lucide-react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, Legend } from "recharts";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
+import { API_URL } from "@/lib/api";
 
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
 
+interface AdminStats {
+    total_users: number;
+    total_reports: number;
+    recent_activity?: {
+        new_users_last_7_days?: number;
+        new_reports_last_7_days?: number;
+    };
+    risk_distribution?: Record<string, number>;
+    avg_metrics?: Record<string, number>;
+    top_foods?: Array<{ name: string; count: number }>;
+    [key: string]: unknown;
+}
+
 export default function AdminDashboard() {
-    const [stats, setStats] = useState<any>(null);
+    const [stats, setStats] = useState<AdminStats | null>(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
@@ -40,10 +53,11 @@ export default function AdminDashboard() {
 
     if (loading) return <div className="p-10 text-center">Loading Admin Dashboard...</div>;
 
-    const riskData = stats?.risk_distribution ? Object.keys(stats.risk_distribution).map(key => ({
+    const riskDistribution = stats?.risk_distribution ?? {};
+    const riskData = Object.keys(riskDistribution).map((key) => ({
         name: key,
-        value: stats.risk_distribution[key]
-    })) : [];
+        value: riskDistribution[key],
+    }));
 
     return (
         <div className="p-6 md:p-10 min-h-screen bg-gray-50/50 space-y-8">

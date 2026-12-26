@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { API_URL } from "@/lib/api";
 import { useParams } from "next/navigation";
 import { AlertTriangle, Phone, Activity, Heart, Shield } from "lucide-react";
 import QRCode from "react-qr-code";
@@ -11,11 +12,29 @@ import QRCode from "react-qr-code";
  * Does NOT share layout with dashboard.
  * Optimized for mobile and quick reading.
  */
+interface EmergencyContact {
+    name: string;
+    relation: string;
+    phone: string;
+}
+
+interface EmergencyCardData {
+    full_name?: string;
+    age?: number;
+    blood_group?: string;
+    organ_donor?: boolean;
+    allergies?: string[];
+    medical_conditions?: string[];
+    current_medications?: string[];
+    emergency_contacts?: EmergencyContact[];
+    [key: string]: unknown;
+}
+
 export default function EmergencyPage() {
     const params = useParams();
     const id = params?.id as string;
 
-    const [data, setData] = useState<any>(null);
+    const [data, setData] = useState<EmergencyCardData | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
 
@@ -24,9 +43,6 @@ export default function EmergencyPage() {
 
         const fetchEmergencyInfo = async () => {
             try {
-                // Using the full URL or relative depending on config. Assumes API on port 8000
-                // Use the environment variable if available
-                const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
                 const res = await axios.get(`${API_URL}/health-card/public/${id}`);
                 setData(res.data);
             } catch (err) {
@@ -163,7 +179,7 @@ export default function EmergencyPage() {
 
                     <div className="space-y-4">
                         {data.emergency_contacts && data.emergency_contacts.length > 0 ? (
-                            data.emergency_contacts.map((contact: any, idx: number) => (
+                            data.emergency_contacts.map((contact: EmergencyContact, idx: number) => (
                                 <div key={idx} className="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-100">
                                     <div>
                                         <div className="font-bold text-gray-900">{contact.name}</div>

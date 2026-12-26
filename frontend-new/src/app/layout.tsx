@@ -12,7 +12,7 @@ const poppins = Poppins({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0a1628",
+  themeColor: "#060d1b",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -47,12 +47,10 @@ export default function RootLayout({
         <SWRegistration />
         <Background3D />
 
-        {/* Background Effects */}
+        {/* Subtle grid & ambient lighting */}
+        <div className="fixed inset-0 bg-grid-pattern pointer-events-none -z-10" />
         <div className="gradient-orb gradient-orb-1" />
         <div className="gradient-orb gradient-orb-2" />
-
-        {/* Flash of Light Effect */}
-        <div className="fixed top-0 left-0 w-[1px] h-full bg-gradient-to-b from-accent-cyan via-accent-teal to-transparent shadow-[0_0_80px_25px_rgba(0,212,255,0.4)] z-[1000]" />
 
         <main className="flex-1 relative z-10 min-h-screen overflow-x-hidden">
           {children}
@@ -62,9 +60,10 @@ export default function RootLayout({
           position="top-right"
           toastOptions={{
             style: {
-              background: '#111f35',
-              color: '#fff',
-              border: '1px solid rgba(0, 212, 255, 0.1)',
+              background: "rgba(15, 30, 54, 0.95)",
+              color: "#f1f5f9",
+              border: "1px solid rgba(34, 211, 238, 0.2)",
+              backdropFilter: "blur(12px)",
             },
           }}
         />

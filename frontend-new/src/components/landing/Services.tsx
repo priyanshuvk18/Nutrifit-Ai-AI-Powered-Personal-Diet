@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
+import Link from "next/link";
 import { motion, useInView, Variants } from "framer-motion";
 import { FileText, Activity, Utensils, Zap } from "lucide-react";
 
@@ -134,14 +135,12 @@ export default function Services() {
                     transition={{ delay: 0.8, duration: 0.5 }}
                     className="mt-16 text-center"
                 >
-                    <motion.button
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="px-8 py-4 bg-transparent border border-accent-cyan text-accent-cyan font-bold rounded-xl hover:bg-accent-cyan hover:text-bg-primary hover:shadow-[0_0_20px_rgba(0,212,255,0.4)] transition-all duration-300 relative overflow-hidden group"
+                    <Link
+                        href="/register"
+                        className="inline-flex items-center justify-center px-8 py-4 bg-transparent border border-accent-cyan text-accent-cyan font-bold rounded-xl hover:bg-accent-cyan hover:text-bg-dark hover:shadow-[0_0_24px_rgba(34,211,238,0.35)] transition-all duration-300"
                     >
-                        <span className="relative z-10">View All Services</span>
-                        <div className="absolute inset-0 bg-accent-cyan scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 ease-out -z-0" />
-                    </motion.button>
+                        Explore All Features
+                    </Link>
                 </motion.div>
             </div>
         </section>

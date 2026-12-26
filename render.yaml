@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: nutrifit-ai-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: starter
+    region: singapore
+    healthCheckPath: /health
+    envVars:
+      - key: APP_NAME
+        value: NutriFit AI
+      - key: DEBUG
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "1440"
+      - key: TESSERACT_CMD
+        value: /usr/bin/tesseract
+      - key: SQLITE_DATABASE_PATH
+        value: /app/data/nutrifit.db
+      - key: UPLOAD_DIR
+        value: /app/uploads
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+    disk:
+      name: nutrifit-storage
+      mountPath: /app/data
+      sizeGB: 1

@@ -1,0 +1,17 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+__pycache__
+*.pyc
+.pytest_cache
+node_modules
+frontend-new
+uploads/*
+!uploads/.gitkeep
+data/*.db
+tests
+README.md
+DEPLOYMENT.md
+PITCH.md

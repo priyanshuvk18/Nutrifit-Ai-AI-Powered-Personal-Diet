@@ -18,18 +18,38 @@ interface MedicalReport {
     abnormal_flags: string[];
 }
 
+interface WorkoutExercise {
+    name: string;
+    [key: string]: unknown;
+}
+
+interface MealPlan {
+    breakfast?: string;
+    lunch?: string;
+    dinner?: string;
+    snacks?: string;
+    [key: string]: unknown;
+}
+
+interface PlanDay {
+    focus?: string;
+    meals?: MealPlan;
+    exercises?: WorkoutExercise[];
+    [key: string]: unknown;
+}
+
 interface GeneratedPlans {
     diet_plan: {
-        days: any[];
+        days: PlanDay[];
         notes: string;
     };
     workout_plan: {
-        days: any[];
+        days: PlanDay[];
         notes: string;
     };
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
+import { API_URL, getApiErrorMessage } from "@/lib/api";
 
 export default function MedicalReportUploader() {
     const [file, setFile] = useState<File | null>(null);
@@ -104,9 +124,9 @@ export default function MedicalReportUploader() {
             // Auto-trigger plan generation
             generatePlans(reportData.report_id);
 
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error(error);
-            toast.error(error.response?.data?.detail || "Failed to analyze report");
+            toast.error(getApiErrorMessage(error, "Failed to analyze report"));
             setIsUploading(false);
         }
     };
@@ -394,7 +414,7 @@ export default function MedicalReportUploader() {
                                                     </div>
                                                     <div className="p-3 bg-white/5 rounded-lg text-sm">
                                                         <strong className="block text-accent-cyan mb-1">Main Set</strong>
-                                                        {plans.workout_plan.days[0]?.exercises?.slice(1, 3).map((e: any) => e.name).join(", ") || "Strength Training"}
+                                                        {plans.workout_plan.days[0]?.exercises?.slice(1, 3).map((e: WorkoutExercise) => e.name).join(", ") || "Strength Training"}
                                                     </div>
                                                 </div>
                                             </CardContent>

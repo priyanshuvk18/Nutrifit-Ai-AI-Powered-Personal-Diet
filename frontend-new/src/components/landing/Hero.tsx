@@ -78,13 +78,13 @@ export default function Hero() {
                     </motion.p>
 
                     <motion.div variants={itemVariants} className="flex flex-wrap gap-4">
-                        <Link href="/login">
+                        <Link href="/register">
                             <motion.button
-                                whileHover={{ scale: 1.05, boxShadow: "0 0 30px rgba(0,212,255,0.5)" }}
-                                whileTap={{ scale: 0.95 }}
-                                className="px-8 py-4 bg-accent-cyan text-bg-primary font-bold rounded-xl shadow-glow-teal transition-all flex items-center gap-2 group relative overflow-hidden"
+                                whileHover={{ scale: 1.04, boxShadow: "0 0 32px rgba(34,211,238,0.45)" }}
+                                whileTap={{ scale: 0.96 }}
+                                className="px-8 py-4 bg-gradient-to-r from-accent-cyan to-accent-teal text-bg-dark font-bold rounded-xl shadow-glow-teal transition-all flex items-center gap-2 group relative overflow-hidden cursor-pointer"
                             >
-                                <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-[150%] skew-x-[-20deg] group-hover:animate-[shine_1.5s_ease-out_infinite]" />
+                                <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-[150%] skew-x-[-20deg] group-hover:animate-[shine_1.5s_ease-out_infinite]" />
                                 Start Your Journey
                                 <motion.span
                                     animate={{ x: [0, 5, 0] }}
@@ -96,9 +96,9 @@ export default function Hero() {
                         </Link>
                         <Link href="#services">
                             <motion.button
-                                whileHover={{ scale: 1.05, backgroundColor: "rgba(255,255,255,0.1)" }}
-                                whileTap={{ scale: 0.95 }}
-                                className="px-8 py-4 bg-white/5 border border-white/10 text-white font-semibold rounded-xl hover:bg-white/10 transition-all backdrop-blur-sm"
+                                whileHover={{ scale: 1.04, backgroundColor: "rgba(255,255,255,0.1)" }}
+                                whileTap={{ scale: 0.96 }}
+                                className="px-8 py-4 bg-white/5 border border-white/15 text-text-primary font-semibold rounded-xl hover:bg-white/10 transition-all backdrop-blur-sm cursor-pointer"
                             >
                                 Learn More
                             </motion.button>

@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/Input";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import axios from "axios";
+import { api, getApiErrorMessage } from "@/lib/api";
 
 export default function RegisterPage() {
     const router = useRouter();
@@ -34,7 +34,7 @@ export default function RegisterPage() {
         setIsLoading(true);
 
         try {
-            await axios.post("http://127.0.0.1:8000/api/auth/register", {
+            await api.post("/auth/register", {
                 ...formData,
                 age: formData.age ? parseInt(formData.age) : null,
                 height: formData.height ? parseFloat(formData.height) : null,
@@ -43,8 +43,8 @@ export default function RegisterPage() {
 
             toast.success("Account created! Please log in.");
             router.push("/login");
-        } catch (error: any) {
-            toast.error(error.response?.data?.detail || "Registration failed.");
+        } catch (error: unknown) {
+            toast.error(getApiErrorMessage(error, "Registration failed."));
         } finally {
             setIsLoading(false);
         }
@@ -62,7 +62,7 @@ export default function RegisterPage() {
                     <div className="flex justify-center mb-4">
                         <img src="/logo.png" alt="NutriFit AI Logo" className="h-16 w-auto object-contain" />
                     </div>
-                    <h1 className="text-3xl font-bold font-poppins text-gray-900">Join Us</h1>
+                    <h1 className="text-3xl font-bold font-poppins text-text-primary">Join NutriFit AI</h1>
                     <p className="text-text-secondary">Start your personalized health transformation</p>
                 </div>
 
@@ -94,7 +94,7 @@ export default function RegisterPage() {
                                         <label className="text-sm font-medium text-text-secondary">⚧ Gender</label>
                                         <select
                                             name="gender"
-                                            className="flex h-11 w-full rounded-md border border-gray-200 bg-white/50 px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-accent-cyan focus:bg-white transition-all"
+                                            className="flex h-11 w-full rounded-lg border border-white/10 bg-bg-tertiary/70 px-3.5 py-2 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent-cyan/70 focus:bg-bg-tertiary transition-all"
                                             onChange={handleChange}
                                         >
                                             <option value="male">Male</option>
@@ -117,7 +117,7 @@ export default function RegisterPage() {
                                     <label className="text-sm font-medium text-text-secondary">🏃 Activity Level</label>
                                     <select
                                         name="activity_level"
-                                        className="flex h-11 w-full rounded-md border border-gray-200 bg-white/50 px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-accent-cyan focus:bg-white transition-all"
+                                        className="flex h-11 w-full rounded-lg border border-white/10 bg-bg-tertiary/70 px-3.5 py-2 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent-cyan/70 focus:bg-bg-tertiary transition-all"
                                         onChange={handleChange}
                                         defaultValue="moderate"
                                     >
@@ -132,7 +132,7 @@ export default function RegisterPage() {
                                     <label className="text-sm font-medium text-text-secondary">🎯 Your Goal</label>
                                     <select
                                         name="goal"
-                                        className="flex h-11 w-full rounded-md border border-gray-200 bg-white/50 px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-accent-cyan focus:bg-white transition-all"
+                                        className="flex h-11 w-full rounded-lg border border-white/10 bg-bg-tertiary/70 px-3.5 py-2 text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-accent-cyan/70 focus:bg-bg-tertiary transition-all"
                                         onChange={handleChange}
                                         defaultValue="maintenance"
                                     >

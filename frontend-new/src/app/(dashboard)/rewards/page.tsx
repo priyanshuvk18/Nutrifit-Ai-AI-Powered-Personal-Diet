@@ -19,11 +19,35 @@ import { Button } from "@/components/ui/Button";
 import axios from "axios";
 import { cn } from "@/lib/utils";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
+import { API_URL } from "@/lib/api";
+
+interface Challenge {
+    id?: string;
+    icon?: string;
+    title: string;
+    desc?: string;
+    description?: string;
+    points?: number;
+    xp_reward?: number;
+    progress?: number;
+    target?: number;
+    completed?: boolean;
+    category?: string;
+    [key: string]: unknown;
+}
+
+interface LeaderboardEntry {
+    full_name: string;
+    total_xp: number;
+    current_streak?: number;
+    streak?: number;
+    level?: number;
+    [key: string]: unknown;
+}
 
 export default function RewardsPage() {
-    const [challenges, setChallenges] = useState<any[]>([]);
-    const [leaderboard, setLeaderboard] = useState<any[]>([]);
+    const [challenges, setChallenges] = useState<Challenge[]>([]);
+    const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
     const [userStats, setUserStats] = useState({ xp: 1250, level: 6, rank: 4, streak: 7 });
     const [isLoading, setIsLoading] = useState(true);
 
@@ -212,7 +236,7 @@ export default function RewardsPage() {
                                                     <td className="p-4">
                                                         <div className="flex items-center gap-3">
                                                             <div className="w-8 h-8 rounded-full bg-gradient-to-br from-accent-cyan to-accent-teal flex items-center justify-center text-[10px] font-bold">
-                                                                {user.full_name.split(' ').map((n: any) => n[0]).join('')}
+                                                                {user.full_name.split(' ').map((n: string) => n[0]).join('')}
                                                             </div>
                                                             <span className="text-sm font-medium">{user.full_name} {i === 3 && "(You)"}</span>
                                                         </div>

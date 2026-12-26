@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/Input";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import axios from "axios";
+import { api, getApiErrorMessage } from "@/lib/api";
 import { ArrowRight, Mail, Lock } from "lucide-react";
 
 const containerVariants = {
@@ -40,7 +40,7 @@ export default function LoginPage() {
         setIsLoading(true);
 
         try {
-            const response = await axios.post("http://127.0.0.1:8000/api/auth/login", {
+            const response = await api.post("/auth/login", {
                 email,
                 password,
             });
@@ -50,8 +50,8 @@ export default function LoginPage() {
                 toast.success("Welcome back!");
                 router.push("/dashboard");
             }
-        } catch (error: any) {
-            toast.error(error.response?.data?.detail || "Login failed. Please check your credentials.");
+        } catch (error: unknown) {
+            toast.error(getApiErrorMessage(error, "Login failed. Please check your credentials."));
         } finally {
             setIsLoading(false);
         }

@@ -14,6 +14,7 @@ import {
     ChefHat
 } from "lucide-react";
 import axios from "axios";
+import { API_URL } from "@/lib/api";
 import toast from "react-hot-toast";
 import Link from "next/link";
 
@@ -41,7 +42,7 @@ export default function PlansPage() {
     const [plans, setPlans] = useState<Plan[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [downloadingId, setDownloadingId] = useState<string | null>(null);
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
+
 
     useEffect(() => {
         fetchPlans();
@@ -54,8 +55,8 @@ export default function PlansPage() {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setPlans(response.data.plans || []);
-        } catch (error: any) {
-            if (error.response?.status === 401) {
+        } catch (error: unknown) {
+            if (axios.isAxiosError(error) && error.response?.status === 401) {
                 localStorage.removeItem("token");
                 window.location.href = "/login";
                 return;
