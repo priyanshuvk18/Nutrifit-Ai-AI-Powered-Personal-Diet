@@ -18,67 +18,14 @@ async def upload_food_image(
     meal_type: str = "snack",
     current_user: UserInDB = Depends(get_current_active_user)
 ):
-    """Upload food image and get calorie estimation"""
-    
-    # Validate file extension
-    file_ext = file.filename.split(".")[-1].lower()
-    if file_ext not in ['png', 'jpg', 'jpeg']:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Only PNG, JPG, JPEG images allowed"
+    """Image recognition is temporarily unavailable until a real model is integrated."""
+    raise HTTPException(
+        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+        detail=(
+            "Food image recognition is temporarily unavailable. "
+            "No food entry was saved. Please use food search instead."
         )
-    
-    # Create upload directory
-    os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
-    
-    # Save file
-    user_id = str(current_user.id)
-    timestamp = datetime.utcnow().strftime("%Y%m%d_%H%M%S")
-    filename = f"food_{user_id}_{timestamp}.{file_ext}"
-    file_path = os.path.join(settings.UPLOAD_DIR, filename)
-    
-    with open(file_path, "wb") as buffer:
-        shutil.copyfileobj(file.file, buffer)
-    
-    # Analyze food image
-    try:
-        classifier = get_food_classifier(settings.NUTRITION_DATA_PATH)
-        food_info = classifier.analyze_image(file_path)
-    except Exception as e:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Error analyzing food image: {str(e)}"
-        )
-    
-    # Create food log entry
-    food_log = FoodLog(
-        user_id=user_id,
-        meal_type=meal_type,
-        food_name=food_info['food_name'],
-        food_image_path=file_path,
-        calories=int(food_info['calories']),
-        protein=float(food_info['protein_g']),
-        carbs=float(food_info['carbs_g']),
-        fat=float(food_info['fat_g'])
     )
-    
-    # Save to database
-    food_logs_collection = get_food_logs_collection()
-    result = await food_logs_collection.insert_one(food_log.dict(by_alias=True, exclude={"id"}))
-    
-    return {
-        "log_id": str(result.inserted_id),
-        "detected_food": food_info['food_name'],
-        "confidence": food_info.get('confidence', 0.85),
-        "nutrition": {
-            "calories": food_info['calories'],
-            "protein_g": food_info['protein_g'],
-            "carbs_g": food_info['carbs_g'],
-            "fat_g": food_info['fat_g'],
-            "serving_size": food_info.get('serving_size', '1 serving')
-        },
-        "category": food_info.get('category', 'Unknown')
-    }
 
 
 @router.post("/search-food")
@@ -86,8 +33,8 @@ async def search_food_by_name(
     food_name: str,
     current_user: UserInDB = Depends(get_current_active_user)
 ):
-    """Search for food nutrition info by name"""
-    
+    """Search the available nutrition database."""
+
     try:
         classifier = get_food_classifier(settings.NUTRITION_DATA_PATH)
         food_info = classifier.get_nutrition_info(food_name)
@@ -96,18 +43,25 @@ async def search_food_by_name(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Error searching food: {str(e)}"
         )
-    
+
+    found = bool(food_info.get("detected", False))
+
+    nutrition = None
+    if found:
+        nutrition = {
+            "calories": food_info["calories"],
+            "protein_g": food_info["protein_g"],
+            "carbs_g": food_info["carbs_g"],
+            "fat_g": food_info["fat_g"],
+            "serving_size": food_info.get("serving_size", "1 serving")
+        }
+
     return {
-        "food_name": food_info['food_name'],
-        "nutrition": {
-            "calories": food_info['calories'],
-            "protein_g": food_info['protein_g'],
-            "carbs_g": food_info['carbs_g'],
-            "fat_g": food_info['fat_g'],
-            "serving_size": food_info.get('serving_size', '1 serving')
-        },
-        "category": food_info.get('category', 'Unknown'),
-        "found": food_info.get('detected', True)
+        "food_name": food_info["food_name"],
+        "nutrition": nutrition,
+        "category": food_info.get("category", "Unknown"),
+        "found": found,
+        "message": None if found else "Food not found in the available nutrition database."
     }
 
 

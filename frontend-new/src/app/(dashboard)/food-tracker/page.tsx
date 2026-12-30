@@ -108,18 +108,8 @@ export default function FoodTrackerPage() {
                 setAnalysisResult(response.data);
                 toast.success(`Analysis complete for ${name}`);
             } else {
-                toast.error(`No specific matches for "${name}", but you can still log a generic entry.`);
-                setAnalysisResult({
-                    food_name: name,
-                    nutrition: {
-                        calories: 200,
-                        protein_g: 10,
-                        carbs_g: 20,
-                        fat_g: 8,
-                        serving_size: "1 serving"
-                    },
-                    category: "General"
-                });
+                setAnalysisResult(null);
+                toast.error(`"${name}" was not found in the nutrition database. No estimated values were added.`);
             }
         } catch (error: unknown) {
             console.error("Analysis error:", error);
@@ -201,7 +191,7 @@ export default function FoodTrackerPage() {
                         >
                             Food <span className="text-accent-teal">Tracker</span> <Utensils className="text-accent-teal" />
                         </motion.h1>
-                        <p className="text-text-secondary mt-2">Log your meals and monitor your daily nutrition with AI.</p>
+                        <p className="text-text-secondary mt-2">Search the available nutrition database and log your meals.</p>
                     </div>
 
                     <div className="flex bg-white/5 p-1 rounded-xl border border-white/10">

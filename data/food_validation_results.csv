@@ -1,0 +1,9 @@
+﻿model,actual_category,image,top1_prediction,top1_score,top5
+food101_vit,food,pizza.webp,pizza,0.7364,pizza:0.7364 | bruschetta:0.1216 | garlic_bread:0.0153 | escargots:0.0121 | lasagna:0.0092
+food101_vit,non_food,bmw.png,macarons,0.0456,macarons:0.0456 | sushi:0.0330 | panna_cotta:0.0318 | foie_gras:0.0314 | beet_salad:0.0312
+food101_vit,non_food,passport.jpeg,cup_cakes,0.0786,cup_cakes:0.0786 | foie_gras:0.0505 | donuts:0.0504 | macarons:0.0299 | clam_chowder:0.0238
+food101_vit,unsupported_food,idli.jpg,deviled_eggs,0.144,deviled_eggs:0.1440 | cup_cakes:0.0754 | panna_cotta:0.0559 | peking_duck:0.0507 | sashimi:0.0344
+indian_food_vit,food,pizza.webp,chapati,0.024,chapati:0.0240 | ghevar:0.0216 | naan:0.0207 | misi_roti:0.0205 | malapua:0.0179
+indian_food_vit,non_food,bmw.png,adhirasam,0.0165,adhirasam:0.0165 | imarti:0.0162 | shrikhand:0.0156 | boondi:0.0151 | sohan_halwa:0.0149
+indian_food_vit,non_food,passport.jpeg,pootharekulu,0.0196,pootharekulu:0.0196 | dharwad_pedha:0.0179 | qubani_ka_meetha:0.0161 | makki_di_roti_sarson_da_saag:0.0157 | rasgulla:0.0157
+indian_food_vit,unsupported_food,idli.jpg,rasgulla,0.0351,rasgulla:0.0351 | modak:0.0318 | cham_cham:0.0269 | pithe:0.0200 | pootharekulu:0.0198

@@ -43,55 +43,35 @@ class SimpleFoodClassifier:
         return keywords
     
     def analyze_image(self, image_path: str) -> Dict:
-        """Analyze food image and return nutrition estimate"""
-        # For demo: use image properties to make a random but consistent prediction
-        img = Image.open(image_path)
-        
-        # Use image hash for consistent results
-        img_array = np.array(img)
-        img_hash = hash(img_array.tobytes()) % len(self.nutrition_db)
-        
-        # Get food from database
-        row = self.nutrition_db.iloc[img_hash]
-        row_dict = row.to_dict()
-        food_info = {}
-        for k, v in row_dict.items():
-            if hasattr(v, 'item'): 
-                food_info[k] = v.item()
-            else:
-                food_info[k] = v
-                
-        food_info['confidence'] = 0.85  # Simulated confidence
-        food_info['detected'] = True
-        
-        return food_info
-    
+        """Image recognition is disabled until a genuine model is integrated."""
+        raise RuntimeError(
+            "Food image recognition is currently unavailable. "
+            "A validated food recognition model has not been configured."
+        )
+
     def estimate_from_text(self, food_name: str) -> Dict:
-        """Estimate nutrition from food name"""
-        food_name_lower = food_name.lower()
-        
-        # Search in database
+        """Return nutrition only when an exact database match exists."""
+        normalized_name = " ".join(food_name.casefold().split())
+
+        if not normalized_name:
+            return {
+                "food_name": food_name,
+                "detected": False
+            }
+
         for name, info in self.food_keywords.items():
-            if food_name_lower in name or name in food_name_lower:
+            if " ".join(name.casefold().split()) == normalized_name:
                 return {
                     **info,
-                    'confidence': 1.0,
-                    'detected': True
+                    "detected": True
                 }
-        
-        # Return default if not found
+
         return {
-            'food_name': food_name,
-            'serving_size': '1 serving',
-            'calories': 200,
-            'protein_g': 10,
-            'carbs_g': 30,
-            'fat_g': 5,
-            'category': 'Unknown',
-            'confidence': 0.5,
-            'detected': False
+            "food_name": food_name,
+            "detected": False,
+            "category": "Unknown"
         }
-    
+
     def get_nutrition_info(self, food_name: str) -> Dict:
         """Get detailed nutrition info"""
         return self.estimate_from_text(food_name)
